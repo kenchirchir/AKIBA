@@ -119,6 +119,32 @@ const visitorChecks = [
     async () => denied(await visitor.rpc("my_garment_views")),
   ],
   [
+    "Visitors cannot read reports about tailors",
+    async () => blocked(await visitor.from("tailor_reports").select("id")),
+  ],
+  [
+    "Visitors cannot send reports straight to the database",
+    async () => {
+      const { error } = await visitor.from("tailor_reports").insert({
+        tailor_id: sampleGarment.tailor_id,
+        reason: "other",
+      });
+      return Boolean(error);
+    },
+  ],
+  [
+    "Visitors cannot close reports",
+    async () =>
+      Boolean(
+        (
+          await visitor.rpc("admin_resolve_reports", {
+            tailor: sampleGarment.tailor_id,
+            outcome: "dismissed",
+          })
+        ).error,
+      ),
+  ],
+  [
     "Visitors cannot send requests straight to the database",
     async () => {
       const { error } = await visitor.from("requests").insert({
@@ -294,6 +320,13 @@ async function setUp(admin) {
     size: "M",
   });
   if (requestError) throw requestError;
+
+  const { error: reportError } = await admin.from("tailor_reports").insert({
+    tailor_id: shopB.id,
+    reason: "payment-upfront",
+    details: "Security check report",
+  });
+  if (reportError) throw reportError;
 
   const researcher = await signedInAdmin(admin);
 
@@ -840,17 +873,110 @@ function tailorChecks({ admin, a, b, researcher, shopB, garmentB }) {
       },
     ],
     [
-      "Deleting an account removes the shop, its garments and its requests",
+      "Tailors cannot read reports, even about their own shop",
+      async () => blocked(await b.client.from("tailor_reports").select("id")),
+    ],
+    [
+      "Tailors cannot send reports straight to the database",
+      async () => {
+        const { error } = await a.client.from("tailor_reports").insert({
+          tailor_id: shopB,
+          reason: "fake-photos",
+        });
+        return Boolean(error);
+      },
+    ],
+    [
+      "Tailors cannot close reports about their shop",
+      async () => {
+        const { error } = await b.client.rpc("admin_resolve_reports", {
+          tailor: shopB,
+          outcome: "dismissed",
+        });
+        const { data } = await admin
+          .from("tailor_reports")
+          .select("status")
+          .eq("tailor_id", shopB);
+        return Boolean(error) && data?.every((row) => row.status === "open");
+      },
+    ],
+    [
+      "The admin can read reports",
+      async () => {
+        const { data, error } = await researcher
+          .from("tailor_reports")
+          .select("id")
+          .eq("tailor_id", shopB);
+        return !error && data.length === 1;
+      },
+    ],
+    [
+      "The admin can dismiss reports and the shop keeps its status",
+      async () => {
+        const before = await admin
+          .from("tailors")
+          .select("status")
+          .eq("id", shopB)
+          .single();
+        const { data: closed, error } = await researcher.rpc(
+          "admin_resolve_reports",
+          { tailor: shopB, outcome: "dismissed" },
+        );
+        const [reports, after] = await Promise.all([
+          admin
+            .from("tailor_reports")
+            .select("status, reviewed_at")
+            .eq("tailor_id", shopB),
+          admin.from("tailors").select("status").eq("id", shopB).single(),
+        ]);
+        return (
+          !error &&
+          closed === 1 &&
+          reports.data?.every(
+            (row) => row.status === "dismissed" && row.reviewed_at,
+          ) &&
+          after.data?.status === before.data?.status
+        );
+      },
+    ],
+    [
+      "Acting on a report suspends the shop",
+      async () => {
+        const { error: insertError } = await admin
+          .from("tailor_reports")
+          .insert({ tailor_id: shopB, reason: "not-a-tailor" });
+        if (insertError) return false;
+
+        const { error } = await researcher.rpc("admin_resolve_reports", {
+          tailor: shopB,
+          outcome: "actioned",
+        });
+        const [shop, open] = await Promise.all([
+          admin.from("tailors").select("status").eq("id", shopB).single(),
+          admin
+            .from("tailor_reports")
+            .select("id")
+            .eq("tailor_id", shopB)
+            .eq("status", "open"),
+        ]);
+        return (
+          !error && shop.data?.status === "suspended" && open.data?.length === 0
+        );
+      },
+    ],
+    [
+      "Deleting an account removes the shop, its garments, its requests and its reports",
       async () => {
         const { error } = await admin.auth.admin.deleteUser(b.userId);
         if (error) return false;
 
-        const [shops, garments, requests] = await Promise.all([
+        const [shops, garments, requests, reports] = await Promise.all([
           admin.from("tailors").select("id").eq("id", shopB),
           admin.from("garments").select("id").eq("tailor_id", shopB),
           admin.from("requests").select("id").eq("tailor_id", shopB),
+          admin.from("tailor_reports").select("id").eq("tailor_id", shopB),
         ]);
-        return [shops, garments, requests].every(
+        return [shops, garments, requests, reports].every(
           ({ data, error: readError }) => !readError && data.length === 0,
         );
       },

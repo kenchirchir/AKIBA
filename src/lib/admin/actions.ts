@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect, RedirectType } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
+import { reportOutcomes } from "@/lib/reports/options";
 import { requireAdmin } from "./auth";
 import type { AdminFormState } from "./errors";
 import {
@@ -79,6 +80,24 @@ export async function setTailorStatus(formData: FormData) {
   });
   await revalidateTailor(tailorId);
   redirect(`/admin/tailors/${tailorId}?${status}=1`, RedirectType.replace);
+}
+
+export async function resolveReports(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const tailorId = text(formData, "tailorId");
+  const outcome = reportOutcomes.find(
+    (item) => item === text(formData, "outcome"),
+  );
+  if (!z.uuid().safeParse(tailorId).success || !outcome) return;
+
+  const { error } = await supabase.rpc("admin_resolve_reports", {
+    tailor: tailorId,
+    outcome,
+  });
+  if (error) return;
+
+  await revalidateTailor(tailorId);
+  redirect(`/admin/reports?${outcome}=1`, RedirectType.replace);
 }
 
 export async function approveGarment(formData: FormData) {

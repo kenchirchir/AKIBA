@@ -9,15 +9,21 @@ import { cn } from "@/lib/cn";
 type AdminNavProps = {
   pendingTailors: number;
   pendingGarments: number;
+  openReports: number;
 };
 
-export function AdminNav({ pendingTailors, pendingGarments }: AdminNavProps) {
+export function AdminNav({
+  pendingTailors,
+  pendingGarments,
+  openReports,
+}: AdminNavProps) {
   const t = useTranslations("Admin.nav");
   const pathname = usePathname();
   const links = [
     { href: "/admin", label: t("overview"), count: 0 },
     { href: "/admin/tailors", label: t("tailors"), count: pendingTailors },
     { href: "/admin/garments", label: t("garments"), count: pendingGarments },
+    { href: "/admin/reports", label: t("reports"), count: openReports },
     { href: "/admin/report", label: t("report"), count: 0 },
   ];
 
@@ -30,7 +36,7 @@ export function AdminNav({ pendingTailors, pendingGarments }: AdminNavProps) {
         const active =
           link.href === "/admin"
             ? pathname === "/admin"
-            : pathname.startsWith(link.href);
+            : pathname === link.href || pathname.startsWith(`${link.href}/`);
 
         return (
           <Link

@@ -13,6 +13,7 @@ import { formatRwandaPhone, normalizeRwandaPhone } from "@/lib/auth/phone";
 import { tailoringTypeSlugs } from "@/lib/catalogue";
 import { experienceFrom } from "@/lib/experience";
 import { areaNames } from "@/lib/kigali";
+import { reportReasons } from "@/lib/reports/options";
 
 const notices = ["verified", "suspended", "pending"] as const;
 const statusTones = {
@@ -34,11 +35,12 @@ export default async function AdminTailorPage({
   const tailor = await getAdminTailor(id);
   if (!tailor) notFound();
 
-  const [t, tailors, catalogue, levels, format] = await Promise.all([
+  const [t, tailors, catalogue, levels, reports, format] = await Promise.all([
     getTranslations("Admin.tailor"),
     getTranslations("Admin.tailors"),
     getTranslations("Catalogue"),
     getTranslations("Experience"),
+    getTranslations("Admin.reports"),
     getFormatter(),
   ]);
   const notice = notices.find((key) => query[key] === "1");
@@ -201,6 +203,51 @@ export default async function AdminTailorPage({
                 {status === "verified" ? t("suspend") : t("reopen")}
               </Button>
             </form>
+          )}
+          {tailor.tailor_reports.length > 0 && (
+            <section className="flex flex-col gap-3 rounded-card border border-line-soft bg-white p-5 lg:p-6">
+              <div className="flex items-baseline justify-between gap-3">
+                <h2 className="text-section">
+                  {t("reports", { count: tailor.tailor_reports.length })}
+                </h2>
+                <Link
+                  href="/admin/reports"
+                  className="text-label font-semibold text-teal hover:underline"
+                >
+                  {t("allReports")}
+                </Link>
+              </div>
+              <ul className="flex flex-col divide-y divide-line-soft">
+                {tailor.tailor_reports.map((report) => {
+                  const reason = reportReasons.find(
+                    (item) => item === report.reason,
+                  );
+                  const state = report.status === "open" ? "open" : "reviewed";
+
+                  return (
+                    <li
+                      key={report.id}
+                      className="flex items-center justify-between gap-3 py-2 text-body"
+                    >
+                      <span className="truncate">
+                        {reason ? reports(`reasons.${reason}`) : report.reason}
+                      </span>
+                      <span className="flex shrink-0 items-center gap-2 text-caption text-secondary">
+                        {format.dateTime(new Date(report.created_at), {
+                          day: "numeric",
+                          month: "short",
+                        })}
+                        <Badge
+                          variant={state === "open" ? "danger" : "neutral"}
+                        >
+                          {reports(`views.${state}`)}
+                        </Badge>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           )}
         </div>
       </div>

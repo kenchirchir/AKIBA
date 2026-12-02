@@ -25,6 +25,11 @@ export default async function AdminOverviewPage() {
       value: overview.pendingGarments,
     },
     {
+      href: "/admin/reports",
+      label: t("openReports"),
+      value: overview.openReports,
+    },
+    {
       href: "/admin/tailors?status=verified",
       label: t("verifiedTailors"),
       value: overview.verifiedTailors,
@@ -42,7 +47,7 @@ export default async function AdminOverviewPage() {
         <h1 className="text-title lg:text-[32px]">{t("title")}</h1>
         <p className="mt-1 text-body text-secondary">{t("intro")}</p>
       </div>
-      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4 xl:grid-cols-5">
         {cards.map((card) => (
           <li key={card.href}>
             <Link

@@ -25,6 +25,7 @@ export type Database = {
           tailor_id: string | null
           visitor_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_seconds?: number | null
@@ -72,6 +73,7 @@ export type Database = {
           public_id: string
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           garment_id: string
@@ -121,6 +123,7 @@ export type Database = {
           tailor_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           audience?: string
@@ -178,6 +181,7 @@ export type Database = {
           phone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           failures?: number
           locked_until?: string | null
@@ -199,6 +203,7 @@ export type Database = {
           phone: string | null
           role: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -231,6 +236,7 @@ export type Database = {
           tailor_id: string
           visitor_id: string | null
         }
+        ComputedFields: never
         Insert: {
           best_time?: string | null
           buyer_name: string
@@ -282,6 +288,68 @@ export type Database = {
           },
         ]
       }
+      tailor_reports: {
+        Row: {
+          created_at: string
+          details: string | null
+          garment_id: string | null
+          id: string
+          reason: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          tailor_id: string
+          visitor_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          details?: string | null
+          garment_id?: string | null
+          id?: string
+          reason: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          tailor_id: string
+          visitor_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          details?: string | null
+          garment_id?: string | null
+          id?: string
+          reason?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          tailor_id?: string
+          visitor_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tailor_reports_garment_id_fkey"
+            columns: ["garment_id"]
+            isOneToOne: false
+            referencedRelation: "garments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tailor_reports_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tailor_reports_tailor_id_fkey"
+            columns: ["tailor_id"]
+            isOneToOne: false
+            referencedRelation: "tailors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tailor_verifications: {
         Row: {
           association: string | null
@@ -294,6 +362,7 @@ export type Database = {
           verified_by: string | null
           visit_date: string | null
         }
+        ComputedFields: never
         Insert: {
           association?: string | null
           consent_given?: boolean
@@ -354,6 +423,7 @@ export type Database = {
           updated_at: string
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           about?: string | null
           avatar_public_id?: string | null
@@ -410,7 +480,7 @@ export type Database = {
     }
     Functions: {
       admin_garment_report: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           garment_id: string
           garment_name: string
@@ -427,7 +497,7 @@ export type Database = {
         }[]
       }
       admin_participant_report: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           first_seen: string
           last_seen: string
@@ -445,7 +515,7 @@ export type Database = {
         }[]
       }
       admin_report_summary: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           call_clicks: number
           directions_clicks: number
@@ -460,6 +530,10 @@ export type Database = {
           unsaves: number
           visitors: number
         }[]
+      }
+      admin_resolve_reports: {
+        Args: { outcome: string; tailor: string }
+        Returns: number
       }
       admin_review_garment: {
         Args: { approve: boolean; garment: string; reason: string }
@@ -480,9 +554,9 @@ export type Database = {
         }
         Returns: undefined
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       my_garment_views: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           garment_id: string
           views: number
@@ -490,7 +564,7 @@ export type Database = {
       }
       owns_tailor: { Args: { target: string }; Returns: boolean }
       request_timings: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           first_view: string
           garment_id: string
@@ -498,7 +572,7 @@ export type Database = {
           requested_at: string
         }[]
       }
-      require_admin: { Args: never; Returns: undefined }
+      require_admin: { Args: Record<PropertyKey, never>; Returns: undefined }
       set_garment_archived: {
         Args: { archived: boolean; garment: string }
         Returns: undefined

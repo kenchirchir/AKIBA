@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { ReportSheet } from "@/components/reports/report-sheet";
 import { RequestSheet } from "@/components/requests/request-sheet";
 import { BackButton } from "@/components/story/back-button";
 import { MakerCard } from "@/components/story/maker-card";
@@ -141,6 +142,12 @@ export default async function GarmentStoryPage({
                 .sector,
               tailorName: garment.tailors.owner_name.split(/\s+/)[0],
             }}
+          />
+          <ReportSheet
+            tailorId={garment.tailors.id}
+            shopName={garment.tailors.shop_name}
+            garmentId={garment.id}
+            className="-mt-3 self-center"
           />
         </article>
       </div>

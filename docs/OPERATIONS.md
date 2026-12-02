@@ -31,6 +31,7 @@ A practical guide for the researcher. The live site is <https://akiba-seven.verc
 - **Verify tailors.** Admin, Tailors, Waiting. Open the tailor, fill in the association, the official who vouched, the workshop visit date and the tailor's consent, then **Verify tailor**. The shop becomes public straight away.
 - **Review garments.** Admin, Garments to review. **Approve** publishes the garment. **Not approved** sends it back with a reason the tailor sees on the garment's edit page.
 - **Suspend a shop** if needed from the tailor's admin page. Its page and garments disappear straight away.
+- **Check reports.** Admin, Reports. Each shop's open reports are grouped, with the reasons and details buyers gave. Call the tailor or visit the workshop if needed, then **Dismiss reports** if they don't hold up, or **Suspend shop**. Reports are anonymous; never tell a tailor what a report said in a way that could identify the buyer.
 - **Follow the data.** Admin, Research report. Download the participant and garment tables as CSV for the analysis.
 - **Buyer requests are private.** The admin cannot read them, by design (ethical consideration 8).
 

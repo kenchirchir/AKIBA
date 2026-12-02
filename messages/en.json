@@ -317,6 +317,37 @@
     "callNow": "Call {name} now",
     "keepDiscovering": "Keep discovering"
   },
+  "ReportForm": {
+    "open": "Report this tailor",
+    "title": "Report this tailor",
+    "intro": "Tell the AKIBA team if something is wrong with {shop}. Reports are anonymous: the tailor is not told who sent one.",
+    "reason": "What went wrong?",
+    "choose": "Choose a reason",
+    "reasons": {
+      "not-a-tailor": "This isn’t a real tailor or shop",
+      "payment-upfront": "Asked me to pay before we met",
+      "fake-photos": "The photos aren’t their own work",
+      "disappeared": "Agreed an order, then disappeared",
+      "abusive": "Rude, threatening or abusive",
+      "other": "Something else"
+    },
+    "details": "What happened?",
+    "detailsHint": "Optional, up to {max} characters. Don’t include phone numbers.",
+    "detailsPlaceholder": "Describe what happened",
+    "send": "Send report",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "close": "Close",
+    "thanks": "Thank you. The AKIBA team will look into {shop}. A shop that breaks the rules is suspended and hidden from buyers.",
+    "errors": {
+      "reasonRequired": "Choose a reason.",
+      "detailsRequired": "Tell us what happened, in at least 10 characters.",
+      "detailsTooLong": "Keep it under 500 characters.",
+      "unavailable": "This tailor can’t be reported right now.",
+      "tooMany": "You have sent several reports today. Please wait before sending another.",
+      "generic": "Something went wrong. Check your connection and try again."
+    }
+  },
   "TailorProfile": {
     "title": "Tailor profile",
     "description": "{shop}, run by {owner} in {sector}, {district}, Kigali. A tailor verified by AKIBA.",
@@ -479,7 +510,8 @@
         "points": [
           "You don’t need an account.",
           "Garments and tailors you save are kept only in this browser on your phone. Clearing your browser removes them.",
-          "AKIBA counts how its pages are used: which stories are opened and for how long, saves, taps on Get directions or Call, and requests. These records use a random number kept in a cookie, never your name or phone number."
+          "AKIBA counts how its pages are used: which stories are opened and for how long, saves, taps on Get directions or Call, and requests. These records use a random number kept in a cookie, never your name or phone number.",
+          "You can report a tailor from any story or tailor page. Your report goes only to the AKIBA team, and the tailor is not told who sent it. It is kept with the same random number as the usage records, never your name or phone number."
         ]
       },
       "tailors": {
@@ -789,6 +821,7 @@
       "overview": "Overview",
       "tailors": "Tailors",
       "garments": "Garments to review",
+      "reports": "Reports",
       "report": "Research report",
       "logout": "Log out"
     },
@@ -798,7 +831,8 @@
       "pendingTailors": "Tailors waiting for verification",
       "pendingGarments": "Garments waiting for review",
       "verifiedTailors": "Verified tailors",
-      "suspendedTailors": "Suspended tailors"
+      "suspendedTailors": "Suspended tailors",
+      "openReports": "Open reports"
     },
     "tailors": {
       "title": "Tailors",
@@ -841,7 +875,9 @@
         "verified": "The tailor is verified and their shop is now public.",
         "suspended": "The shop is suspended and hidden from buyers.",
         "pending": "The shop is back in the waiting list."
-      }
+      },
+      "reports": "{count, plural, one {# report} other {# reports}}",
+      "allReports": "All reports"
     },
     "verify": {
       "association": "Tailor association",
@@ -873,6 +909,41 @@
       "notices": {
         "approved": "The garment is approved and public.",
         "rejected": "The garment was sent back to the tailor with your reason."
+      }
+    },
+    "reports": {
+      "title": "Reports",
+      "intro": "Buyers can report a tailor from any story or tailor page. Reports are anonymous. Dismiss reports that don’t hold up, or suspend the shop.",
+      "tabs": "Report status",
+      "views": {
+        "open": "Open",
+        "reviewed": "Reviewed"
+      },
+      "empty": {
+        "open": "No open reports. Nothing needs your attention.",
+        "reviewed": "No reports have been reviewed yet."
+      },
+      "count": "{reports, plural, one {# report} other {# reports}} from {reporters, plural, one {# visitor} other {# visitors}}",
+      "reasons": {
+        "not-a-tailor": "This isn’t a real tailor or shop",
+        "payment-upfront": "Asked me to pay before we met",
+        "fake-photos": "The photos aren’t their own work",
+        "disappeared": "Agreed an order, then disappeared",
+        "abusive": "Rude, threatening or abusive",
+        "other": "Something else"
+      },
+      "about": "About {garment}",
+      "outcomes": {
+        "dismissed": "Dismissed {date}",
+        "actioned": "Shop suspended {date}"
+      },
+      "suspend": "Suspend shop",
+      "dismiss": "Dismiss reports",
+      "close": "Close reports",
+      "openTailor": "Open tailor",
+      "notices": {
+        "dismissed": "The reports are dismissed. The shop stays public.",
+        "actioned": "The shop is suspended and the reports are closed."
       }
     },
     "reasons": {

@@ -38,6 +38,7 @@ export default async function AdminLayout({
             <AdminNav
               pendingTailors={overview.pendingTailors}
               pendingGarments={overview.pendingGarments}
+              openReports={overview.openReports}
             />
           </div>
         </Container>

@@ -51,5 +51,5 @@ export function useActionForm<Key extends string, State extends FormState<Key>>(
     return key ? message(key, state) : undefined;
   }
 
-  return { formRef, onSubmit, onChange, error, pending };
+  return { formRef, onSubmit, onChange, error, pending, state };
 }

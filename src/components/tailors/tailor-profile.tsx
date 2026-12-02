@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronLeft, Eye, Hourglass, MapPin, Shirt } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Container } from "@/components/layout/container";
+import { ReportSheet } from "@/components/reports/report-sheet";
 import { BackButton } from "@/components/story/back-button";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -167,6 +168,13 @@ export function TailorProfile({ tailor, preview = false }: TailorProfileProps) {
             >
               {t("request", { name: firstName })}
             </a>
+          )}
+          {!preview && verified && (
+            <ReportSheet
+              tailorId={tailor.id}
+              shopName={tailor.shop_name}
+              className="-mt-2 self-center"
+            />
           )}
         </section>
         <section
