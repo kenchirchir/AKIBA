@@ -9,7 +9,7 @@ export async function getMyGarments(tailorId: string) {
     supabase
       .from("garments")
       .select(
-        "id, name, price_rwf, status, archived_at, garment_photos(public_id)",
+        "id, name, price_rwf, upvotes, status, archived_at, garment_photos(public_id)",
       )
       .eq("tailor_id", tailorId)
       .order("created_at", { ascending: false })

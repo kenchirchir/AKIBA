@@ -145,6 +145,31 @@ const visitorChecks = [
       ),
   ],
   [
+    "Visitors cannot see who upvoted a garment",
+    async () => blocked(await visitor.from("garment_upvotes").select("*")),
+  ],
+  [
+    "Visitors cannot upvote straight in the database",
+    async () => {
+      const { error } = await visitor.from("garment_upvotes").insert({
+        garment_id: pendingGarmentId,
+        visitor_id: randomUUID(),
+      });
+      return Boolean(error);
+    },
+  ],
+  [
+    "Visitors cannot change a garment's upvote count",
+    async () =>
+      blocked(
+        await visitor
+          .from("garments")
+          .update({ upvotes: 500 })
+          .eq("status", "approved")
+          .select("id"),
+      ),
+  ],
+  [
     "Visitors cannot send requests straight to the database",
     async () => {
       const { error } = await visitor.from("requests").insert({
@@ -870,6 +895,87 @@ function tailorChecks({ admin, a, b, researcher, shopB, garmentB }) {
           .eq("id", own.shop.id)
           .select("sms_alerts");
         return !error && data.length === 1 && data[0].sms_alerts === false;
+      },
+    ],
+    [
+      "Tailors cannot see who upvoted their garments",
+      async () => blocked(await b.client.from("garment_upvotes").select("*")),
+    ],
+    [
+      "Tailors cannot upvote straight in the database",
+      async () => {
+        const { error } = await b.client
+          .from("garment_upvotes")
+          .insert({ garment_id: garmentB, visitor_id: randomUUID() });
+        return Boolean(error);
+      },
+    ],
+    [
+      "Tailors cannot change the upvote count of their own garment",
+      async () =>
+        denied(
+          await b.client
+            .from("garments")
+            .update({ upvotes: 500 })
+            .eq("id", garmentB),
+        ),
+    ],
+    [
+      "The upvote count follows upvotes without sending the garment back for review",
+      async () => {
+        const read = () =>
+          admin
+            .from("garments")
+            .select("upvotes, status, updated_at")
+            .eq("id", garmentB)
+            .single();
+        const before = await read();
+        const visitors = [randomUUID(), randomUUID()];
+        const { error } = await admin.from("garment_upvotes").insert(
+          visitors.map((visitorId) => ({
+            garment_id: garmentB,
+            visitor_id: visitorId,
+            participant_code: testCode,
+          })),
+        );
+        const added = await read();
+        const { error: removeError } = await admin
+          .from("garment_upvotes")
+          .delete()
+          .eq("garment_id", garmentB)
+          .eq("visitor_id", visitors[0]);
+        const removed = await read();
+        return (
+          !error &&
+          !removeError &&
+          added.data?.upvotes === before.data.upvotes + 2 &&
+          removed.data?.upvotes === before.data.upvotes + 1 &&
+          removed.data.status === before.data.status &&
+          removed.data.updated_at === before.data.updated_at
+        );
+      },
+    ],
+    [
+      "The same visitor can only upvote a garment once",
+      async () => {
+        const visitorId = randomUUID();
+        const row = { garment_id: garmentB, visitor_id: visitorId };
+        const first = await admin.from("garment_upvotes").insert(row);
+        const second = await admin.from("garment_upvotes").insert(row);
+        await admin
+          .from("garment_upvotes")
+          .delete()
+          .eq("visitor_id", visitorId);
+        return !first.error && second.error?.code === "23505";
+      },
+    ],
+    [
+      "The research report counts upvotes",
+      async () => {
+        const { data, error } = await researcher
+          .rpc("admin_report_summary")
+          .single();
+        return !error && data.upvotes >= 1;
       },
     ],
     [

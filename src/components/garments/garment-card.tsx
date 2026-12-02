@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Shirt } from "lucide-react";
+import { ArrowBigUp, MapPin, Shirt } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Avatar } from "@/components/ui/avatar";
 import { CloudImage } from "@/components/ui/cloud-image";
@@ -38,8 +38,22 @@ export function GarmentCard({ garment }: { garment: FeedGarment }) {
       <span className="mt-3 text-[15px] leading-snug text-ink max-lg:group-has-[[data-details]:not(:checked)]/feed:sr-only">
         {garment.name}
       </span>
-      <span className={cn("mt-1 text-[15px] font-semibold text-ink", detail)}>
+      <span
+        className={cn(
+          "mt-1 flex items-center justify-between gap-2 text-[15px] font-semibold text-ink",
+          detail,
+        )}
+      >
         {t("price", { price: garment.price_rwf })}
+        {garment.upvotes > 0 && (
+          <span className="flex items-center gap-0.5 text-micro font-medium text-secondary">
+            <ArrowBigUp aria-hidden="true" className="size-4" />
+            <span aria-hidden="true">{garment.upvotes}</span>
+            <span className="sr-only">
+              {t("upvotes", { count: garment.upvotes })}
+            </span>
+          </span>
+        )}
       </span>
       <span
         className={cn(

@@ -9,6 +9,7 @@ import { PhotoCarousel } from "@/components/story/photo-carousel";
 import { SaveButton } from "@/components/story/save-button";
 import { StoryTracker } from "@/components/story/story-tracker";
 import { TranslatedStory } from "@/components/story/translated-story";
+import { UpvoteButton } from "@/components/story/upvote-button";
 import {
   audienceSlugs,
   findCategory,
@@ -19,6 +20,7 @@ import { getGarmentStory } from "@/lib/garments";
 import { areaNames } from "@/lib/kigali";
 import { photoUrl } from "@/lib/photos";
 import { translationEnabled } from "@/lib/translate/google";
+import { hasUpvoted } from "@/lib/upvotes/data";
 
 const shareWidth = 1200;
 
@@ -70,6 +72,7 @@ export default async function GarmentStoryPage({
 
   const t = await getTranslations("GarmentStory");
   const catalogue = await getTranslations("Catalogue");
+  const upvoted = await hasUpvoted(garment.id);
   const category = findCategory(garment.category);
   const subcategory = findSubcategory(
     category,
@@ -104,13 +107,20 @@ export default async function GarmentStoryPage({
         </div>
         <article className="flex flex-col gap-6 px-5 pt-6 pb-12 md:px-0 md:pt-0">
           <header className="flex flex-col gap-3">
-            <div>
-              <h1 className="text-title lg:text-[36px] lg:leading-tight">
-                {garment.name}
-              </h1>
-              <p className="mt-1 text-[26px] leading-tight font-semibold text-teal">
-                {t("price", { price: garment.price_rwf })}
-              </p>
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h1 className="text-title lg:text-[36px] lg:leading-tight">
+                  {garment.name}
+                </h1>
+                <p className="mt-1 text-[26px] leading-tight font-semibold text-teal">
+                  {t("price", { price: garment.price_rwf })}
+                </p>
+              </div>
+              <UpvoteButton
+                garmentId={garment.id}
+                count={garment.upvotes}
+                upvoted={upvoted}
+              />
             </div>
             {facts.length > 0 && (
               <dl className="flex flex-wrap gap-x-4 gap-y-1 text-caption text-secondary">

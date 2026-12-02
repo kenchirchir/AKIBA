@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { FeedFilters } from "@/components/garments/feed-filters";
 import { GarmentGrid } from "@/components/garments/garment-grid";
+import { SortTabs } from "@/components/garments/sort-tabs";
 import { Container } from "@/components/layout/container";
 import { FeedHeader } from "@/components/layout/feed-header";
 import { buttonClasses } from "@/components/ui/button";
@@ -15,7 +16,7 @@ import {
 } from "@/lib/catalogue";
 import { searchWords } from "@/lib/discover/search";
 import { experienceLevels } from "@/lib/experience";
-import { getFeedGarments } from "@/lib/garments";
+import { feedSorts, getFeedGarments } from "@/lib/garments";
 import { findDistrict, findSector, sectorSlug } from "@/lib/kigali";
 
 const pageSize = 24;
@@ -53,6 +54,8 @@ export default async function GarmentsPage({
   const material = materialSlugs.find(
     (slug) => slug === first(params.material),
   );
+  const sort =
+    feedSorts.find((item) => item === first(params.sort)) ?? "newest";
   const page = Math.min(
     Math.max(Math.trunc(Number(first(params.page))) || 1, 1),
     maxPages,
@@ -80,6 +83,7 @@ export default async function GarmentsPage({
     tailoringType,
     experience,
     material,
+    sort,
     limit: pageSize * page,
   });
 
@@ -88,8 +92,11 @@ export default async function GarmentsPage({
     const single = first(value);
     if (single && key !== "page") next.set(key, single);
   }
+  const kept = Object.fromEntries(next);
   next.set("page", String(page + 1));
-  const filtered = Object.keys(params).some((key) => key !== "page");
+  const filtered = Object.keys(params).some(
+    (key) => key !== "page" && key !== "sort",
+  );
 
   return (
     <main className="flex-1">
@@ -102,6 +109,7 @@ export default async function GarmentsPage({
         <div className="lg:grid lg:grid-cols-[232px_1fr] lg:items-start lg:gap-10 xl:grid-cols-[260px_1fr]">
           <FeedFilters className="hidden lg:sticky lg:top-28 lg:flex lg:pb-12" />
           <div>
+            <SortTabs current={sort} params={kept} />
             <GarmentGrid
               garments={garments}
               more={

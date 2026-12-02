@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CircleCheck, Eye, Hourglass, Shirt } from "lucide-react";
+import { ArrowBigUp, CircleCheck, Eye, Hourglass, Shirt } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { MyGarmentCard } from "@/components/shop/my-garment-card";
 import { buttonClasses } from "@/components/ui/button";
@@ -30,6 +30,10 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
   const firstName = tailor.owner_name.split(/\s+/)[0];
   const notice = notices.find((key) => params[key] === "1");
   const views = garments.reduce((total, garment) => total + garment.views, 0);
+  const upvotes = garments.reduce(
+    (total, garment) => total + garment.upvotes,
+    0,
+  );
   const live = garments.filter((garment) => garment.archived_at === null);
   const archived = garments.filter((garment) => garment.archived_at !== null);
 
@@ -60,7 +64,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
             </div>
           </section>
         )}
-        <dl className="mt-5 grid grid-cols-2 gap-3 lg:mt-8 lg:gap-6">
+        <dl className="mt-5 grid grid-cols-2 gap-3 lg:mt-8 lg:grid-cols-3 lg:gap-6">
           <div className="flex flex-col justify-between gap-4 rounded-card bg-linear-to-b from-brand-50 to-white p-4 md:p-6 lg:min-h-44 lg:p-8">
             <dt className="flex items-center justify-between text-sm text-ink md:text-base lg:text-lg">
               {t("garments")}
@@ -83,6 +87,18 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
             </dt>
             <dd className="text-[28px] leading-none font-semibold text-ink md:text-[36px] lg:text-[48px]">
               {views}
+            </dd>
+          </div>
+          <div className="col-span-2 flex flex-col justify-between gap-4 rounded-card bg-linear-to-b from-brand-50 to-white p-4 md:p-6 lg:col-span-1 lg:min-h-44 lg:p-8">
+            <dt className="flex items-center justify-between text-sm text-ink md:text-base lg:text-lg">
+              {t("upvotes")}
+              <ArrowBigUp
+                aria-hidden="true"
+                className="size-5 text-secondary lg:size-6"
+              />
+            </dt>
+            <dd className="text-[28px] leading-none font-semibold text-ink md:text-[36px] lg:text-[48px]">
+              {upvotes}
             </dd>
           </div>
         </dl>

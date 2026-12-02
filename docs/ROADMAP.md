@@ -19,5 +19,5 @@ Each milestone is built, tested and pushed to GitHub before the next one starts.
 | 13  | Final design check on phones, tablets and laptops          | Every screen checked at four screen widths                    | Done   |
 | 14  | Production deployment and documentation                    | Full journeys work on the live site                           | Done   |
 | 15  | Reporting fake tailors and scammers                        | A buyer's report reaches the admin, who dismisses or suspends | Done   |
-| 16  | Community upvotes on garment stories                       | Upvotes are counted once per visitor and sort the feed        | To do  |
+| 16  | Community upvotes on garment stories                       | Upvotes are counted once per visitor and sort the feed        | Done   |
 | 17  | Tailors invite tailors                                     | A tailor who joins through an invite link is linked to it     | To do  |

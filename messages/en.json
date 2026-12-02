@@ -147,6 +147,7 @@
     "resultsFor": "Results for “{query}”",
     "showcase": "Request a garment, agree a fitting, and pay the tailor directly.",
     "price": "{price, number} RF",
+    "upvotes": "{count, plural, =0 {No upvotes yet} one {# upvote} other {# upvotes}}",
     "empty": "No garments match yet. Try another category or area.",
     "detailsLabel": "Show price and tailor",
     "showDetails": "Show price & tailor",
@@ -162,7 +163,12 @@
     "anyExperience": "Any experience",
     "material": "Material",
     "anyMaterial": "Any material",
-    "clearFilters": "Clear all filters"
+    "clearFilters": "Clear all filters",
+    "sortLabel": "Sort garments",
+    "sorts": {
+      "newest": "Newest",
+      "upvoted": "Most upvoted"
+    }
   },
   "Errors": {
     "title": "Something went wrong",
@@ -235,6 +241,13 @@
   "GarmentStory": {
     "title": "Garment story",
     "save": "Save garment",
+    "upvote": "Upvote this story",
+    "upvotes": "{count, plural, =0 {No upvotes yet} one {# upvote} other {# upvotes}}",
+    "upvoteErrors": {
+      "own": "You can’t upvote your own garment.",
+      "tooMany": "You’ve upvoted a lot in the last hour. Try again later.",
+      "unavailable": "This garment can’t be upvoted right now."
+    },
     "price": "RWF {price, number}",
     "guidePrice": "Guide price · final price is agreed with the tailor at your fitting",
     "material": "Material",
@@ -511,7 +524,8 @@
           "You don’t need an account.",
           "Garments and tailors you save are kept only in this browser on your phone. Clearing your browser removes them.",
           "AKIBA counts how its pages are used: which stories are opened and for how long, saves, taps on Get directions or Call, and requests. These records use a random number kept in a cookie, never your name or phone number.",
-          "You can report a tailor from any story or tailor page. Your report goes only to the AKIBA team, and the tailor is not told who sent it. It is kept with the same random number as the usage records, never your name or phone number."
+          "You can report a tailor from any story or tailor page. Your report goes only to the AKIBA team, and the tailor is not told who sent it. It is kept with the same random number as the usage records, never your name or phone number.",
+          "You can upvote a garment story once from each browser. Upvotes are counted with the same random number, never your name or phone number, and only the total is shown."
         ]
       },
       "tailors": {
@@ -579,6 +593,7 @@
     "pendingBody": "AKIBA is checking your details with your tailor association. Your garments become public once your shop is verified.",
     "garments": "Garments",
     "storyViews": "Story views",
+    "upvotes": "Upvotes",
     "myGarments": "My garments",
     "empty": "You haven’t uploaded any garments yet. Add your first one with its photos and the story behind it.",
     "uploadFirst": "Upload your first garment",
@@ -966,6 +981,7 @@
         "reading_seconds": "Reading time (min)",
         "saves": "Saves",
         "unsaves": "Unsaves",
+        "upvotes": "Upvotes",
         "tailor_views": "Tailor profile views",
         "directions_clicks": "Directions taps",
         "call_clicks": "Calls to tailors",

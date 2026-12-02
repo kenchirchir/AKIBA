@@ -27,13 +27,18 @@ export type FeedFilters = {
   tailoringType?: TailoringTypeSlug;
   experience?: ExperienceLevel;
   material?: MaterialSlug;
+  sort?: FeedSort;
   limit?: number;
 };
+
+export const feedSorts = ["newest", "upvoted"] as const;
+
+export type FeedSort = (typeof feedSorts)[number];
 
 type Supabase = ReturnType<typeof createPublicClient>;
 
 const cardFields =
-  "id, name, price_rwf, tailors!inner(id, shop_name, district, sector), garment_photos(public_id)";
+  "id, name, price_rwf, upvotes, tailors!inner(id, shop_name, district, sector), garment_photos(public_id)";
 
 const audiencesFor: Record<CollectionSlug, string[]> = {
   men: ["men", "unisex"],
@@ -87,7 +92,13 @@ export async function getFeedGarments(filters: FeedFilters = {}) {
     .from("garments")
     .select(cardFields)
     .eq("status", "approved")
-    .is("archived_at", null)
+    .is("archived_at", null);
+
+  if (filters.sort === "upvoted") {
+    request = request.order("upvotes", { ascending: false });
+  }
+
+  request = request
     .order("published_at", { ascending: false, nullsFirst: false })
     .order("position", { referencedTable: "garment_photos" })
     .limit(1, { referencedTable: "garment_photos" })
@@ -175,7 +186,7 @@ export const getGarmentStory = cache(async (id: string) => {
   const { data, error } = await supabase
     .from("garments")
     .select(
-      "id, name, category, subcategory, material, audience, description, story, price_rwf, making_days, tailors!inner(id, shop_name, owner_name, district, sector, tailoring_since), garment_photos(public_id, width, height)",
+      "id, name, category, subcategory, material, audience, description, story, price_rwf, making_days, upvotes, tailors!inner(id, shop_name, owner_name, district, sector, tailoring_since), garment_photos(public_id, width, height)",
     )
     .eq("id", id)
     .eq("status", "approved")

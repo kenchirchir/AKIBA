@@ -102,6 +102,36 @@ export type Database = {
           },
         ]
       }
+      garment_upvotes: {
+        Row: {
+          created_at: string
+          garment_id: string
+          participant_code: string | null
+          visitor_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          garment_id: string
+          participant_code?: string | null
+          visitor_id: string
+        }
+        Update: {
+          created_at?: string
+          garment_id?: string
+          participant_code?: string | null
+          visitor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "garment_upvotes_garment_id_fkey"
+            columns: ["garment_id"]
+            isOneToOne: false
+            referencedRelation: "garments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       garments: {
         Row: {
           archived_at: string | null
@@ -122,6 +152,7 @@ export type Database = {
           subcategory: string | null
           tailor_id: string
           updated_at: string
+          upvotes: number
         }
         ComputedFields: never
         Insert: {
@@ -143,6 +174,7 @@ export type Database = {
           subcategory?: string | null
           tailor_id: string
           updated_at?: string
+          upvotes?: number
         }
         Update: {
           archived_at?: string | null
@@ -163,6 +195,7 @@ export type Database = {
           subcategory?: string | null
           tailor_id?: string
           updated_at?: string
+          upvotes?: number
         }
         Relationships: [
           {
@@ -493,6 +526,7 @@ export type Database = {
           shop_name: string
           story_views: number
           unsaves: number
+          upvotes: number
           visitors: number
         }[]
       }
@@ -511,6 +545,7 @@ export type Database = {
           story_views: number
           tailor_views: number
           unsaves: number
+          upvotes: number
           visitors: number
         }[]
       }
@@ -528,6 +563,7 @@ export type Database = {
           story_views: number
           tailor_views: number
           unsaves: number
+          upvotes: number
           visitors: number
         }[]
       }

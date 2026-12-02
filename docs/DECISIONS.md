@@ -265,3 +265,14 @@ This follows the stack in section 3.9 of the research proposal and fills in the 
 - SMS budget, the approved sender name, and whether to add the two-way "Reply 1 or 2" follow-up.
 - Date the pilot starts.
 - Who reviews the machine-translated Kinyarwanda in `messages/rw.json` before the pilot.
+
+## 2026-12-02: Community upvotes (supervisor feedback)
+
+- **Why.** The supervisor asked for community engagement through upvoting. Kenneth chose upvotes with a visible count and a "Most upvoted" sort.
+- **One upvote per visitor per story.** Buyers still need no account. The upvote button on the story page is tied to the same random visitor cookie as the usage records, so tapping again takes the upvote back. A tailor signed in to their own shop cannot upvote their own garments, and a visitor can add at most 30 upvotes an hour.
+- **Who upvoted stays private.** Upvotes are stored in `garment_upvotes`, which visitors and tailors cannot read or write; only the server can. Everyone sees only the total.
+- **The count lives on the garment.** A database trigger keeps `garments.upvotes` up to date on every upvote and undo, so the feed can sort by it quickly. Tailors cannot change it. Upvotes no longer change a garment's `updated_at`, so they do not reorder the admin's review queue, and they never send a garment back for review.
+- **Where upvotes show.** The story page (button and count), garment cards when the price and tailor are shown, a "Newest | Most upvoted" switch on the garments page (kept in the link as `sort=upvoted`), each garment on My shop and a new Upvotes total there.
+- **Research data.** The research report, its garment table and its participant table (and their CSV downloads) now include upvotes. Upvotes keep the participant code when the visitor came through a participant link.
+- Nine security checks (three for visitors, six for tailors, the database and the admin) and one browser test cover upvotes.
+- **Every visitor gets their random ID on their first page.** Testing upvotes showed a race: on a first visit, the story page's view tracker and the upvote could each create a different visitor ID, and the browser kept only one, so the upvote was filed under an ID the browser no longer had. `src/proxy.ts` now gives every page request a visitor cookie before the page renders (pages that need sign-in still go through the Supabase check). This also removes the same race for requests and usage records.

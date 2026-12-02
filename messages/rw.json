@@ -147,6 +147,7 @@
     "resultsFor": "Ibisubizo bya “{query}”",
     "showcase": "Saba umwenda, wemeranye n’uwo kudoda, hanyuma wishyure umudozi ako kanya.",
     "price": "{price, number} RF",
+    "upvotes": "{count, plural, =0 {Nta jwi riratangwa} one {Ijwi #} other {Amajwi #}}",
     "empty": "Nta myenda ihuye na yo. Gerageza ikindi cyiciro cyangwa agace.",
     "detailsLabel": "Erekana igiciro n’umudozi",
     "showDetails": "Erekana igiciro n’umudozi",
@@ -162,7 +163,12 @@
     "anyExperience": "Ubunararibonye ubwo aribwo bwose",
     "material": "Ibikoresho",
     "anyMaterial": "Ibikoresho ibyo ari byo byose",
-    "clearFilters": "Siba ibyo wahisemo byose"
+    "clearFilters": "Siba ibyo wahisemo byose",
+    "sortLabel": "Tondanya imyenda",
+    "sorts": {
+      "newest": "Ibishya cyane",
+      "upvoted": "Ibyatowe cyane"
+    }
   },
   "Errors": {
     "title": "Hari ikintu kitagenze neza",
@@ -235,6 +241,13 @@
   "GarmentStory": {
     "title": "Inkuru y’umwenda",
     "save": "Bika umwenda",
+    "upvote": "Tanga amajwi kuri iyi nkuru",
+    "upvotes": "{count, plural, =0 {Nta jwi riratangwa} one {Ijwi #} other {Amajwi #}}",
+    "upvoteErrors": {
+      "own": "Ntushobora gutora imyenda yawe bwite.",
+      "tooMany": "Watoye cyane mu isaha ishize. Ongera ugerageze nyuma.",
+      "unavailable": "Uyu mwenda ntushobora gutorwa ubu."
+    },
     "price": "RWF {price, number}",
     "guidePrice": "Igiciro cy’ubuyobozi · Igiciro cya nyuma cyumvikanyweho n’umudozi wo ku gikoresho cyawe",
     "material": "Ibikoresho",
@@ -511,7 +524,8 @@
           "Ntabwo ukeneye konti.",
           "Imyenda n’abadozi ubitse muri iyi porogaramu yo gushakisha kuri telefoni yawe gusa. Gukuraho porogaramu yo gushakisha bikuraho.",
           "AKIBA ibarura uburyo amapaji yayo akoreshwa: inkuru zifungurwa n’igihe zimara, kubika, gukanda kuri Shaka amabwiriza cyangwa Hamagara, no gusaba. Izi nyandiko zikoresha nimero isanzwe ibitswe muri cookie, ntabwo ari izina ryawe cyangwa nimero ya terefone.",
-          "Ushobora gutanga raporo ku mudozi ukoresheje inkuru iyo ari yo yose cyangwa urupapuro rw’umudozi. Raporo yawe ijya ku itsinda AKIBA gusa, kandi umudozi ntabwirwa uwayohereje. Ibikwa hamwe n’inomero imwe idasanzwe nk’iyanditse mu nyandiko z’ikoreshwa, ntabwo ari izina ryawe cyangwa nimero ya terefone."
+          "Ushobora gutanga raporo ku mudozi ukoresheje inkuru iyo ari yo yose cyangwa urupapuro rw’umudozi. Raporo yawe ijya ku itsinda AKIBA gusa, kandi umudozi ntabwirwa uwayohereje. Ibikwa hamwe n’inomero imwe idasanzwe nk’iyanditse mu nyandiko z’ikoreshwa, ntabwo ari izina ryawe cyangwa nimero ya terefone.",
+          "Ushobora gutora inkuru y’imyenda inshuro imwe ukoresheje buri mushakisha. Amajwi yo gutora abarwa hamwe n’inomero imwe idasanzwe, ntabwo ari izina ryawe cyangwa nimero ya terefone, kandi igiteranyo cyose ni cyo cyerekanwa."
         ]
       },
       "tailors": {
@@ -579,6 +593,7 @@
     "pendingBody": "AKIBA ni ukureba amakuru yawe n’ishyirahamwe ry’abadozi. Imyenda yawe iba rusange iyo iduka ryawe rimaze kwemezwa.",
     "garments": "Imyenda",
     "storyViews": "Ibitekerezo by’inkuru",
+    "upvotes": "Amajwi",
     "myGarments": "Imyambaro yanjye",
     "empty": "Nta myenda urashyiraho. Ongeraho iya mbere hamwe n’amafoto yayo n’inkuru yayo.",
     "uploadFirst": "Shyiraho umwenda wawe wa mbere",
@@ -966,6 +981,7 @@
         "reading_seconds": "Igihe cyo gusoma (iminota)",
         "saves": "Kubika",
         "unsaves": "Bikuraho kubika",
+        "upvotes": "Amajwi",
         "tailor_views": "Inshuro imyirondoro y’abadozi yarebwe",
         "directions_clicks": "Amakofi y’amabwiriza",
         "call_clicks": "Guhamagara abadozi",

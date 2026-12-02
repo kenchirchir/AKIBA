@@ -12,6 +12,7 @@ const summaryKeys = [
   "reading_seconds",
   "saves",
   "unsaves",
+  "upvotes",
   "tailor_views",
   "directions_clicks",
   "call_clicks",
@@ -123,6 +124,9 @@ export default async function AdminReportPage() {
                     {t("measures.saves")}
                   </th>
                   <th scope="col" className={headClasses}>
+                    {t("measures.upvotes")}
+                  </th>
+                  <th scope="col" className={headClasses}>
                     {t("measures.tailor_views")}
                   </th>
                   <th scope="col" className={headClasses}>
@@ -151,6 +155,7 @@ export default async function AdminReportPage() {
                       {minutes(row.reading_seconds)}
                     </td>
                     <td className={cellClasses}>{row.saves}</td>
+                    <td className={cellClasses}>{row.upvotes}</td>
                     <td className={cellClasses}>{row.tailor_views}</td>
                     <td className={cellClasses}>{row.requests}</td>
                     <td className={cellClasses}>
@@ -192,6 +197,9 @@ export default async function AdminReportPage() {
                   {t("measures.unsaves")}
                 </th>
                 <th scope="col" className={headClasses}>
+                  {t("measures.upvotes")}
+                </th>
+                <th scope="col" className={headClasses}>
                   {t("measures.requests")}
                 </th>
                 <th scope="col" className={headClasses}>
@@ -226,6 +234,7 @@ export default async function AdminReportPage() {
                   </td>
                   <td className={cellClasses}>{row.saves}</td>
                   <td className={cellClasses}>{row.unsaves}</td>
+                  <td className={cellClasses}>{row.upvotes}</td>
                   <td className={cellClasses}>{row.requests}</td>
                   <td className={cellClasses}>{row.requests_after_reading}</td>
                   <td className={cellClasses}>

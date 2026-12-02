@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Eye, Shirt } from "lucide-react";
+import { ArrowBigUp, Eye, Shirt } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { CloudImage } from "@/components/ui/cloud-image";
@@ -57,6 +57,13 @@ export function MyGarmentCard({ garment }: { garment: MyGarment }) {
           <span aria-hidden="true">{garment.views}</span>
           <span className="sr-only">
             {t("views", { count: garment.views })}
+          </span>
+        </span>
+        <span className="flex items-center gap-1 text-micro text-secondary">
+          <ArrowBigUp aria-hidden="true" className="size-4" />
+          <span aria-hidden="true">{garment.upvotes}</span>
+          <span className="sr-only">
+            {feed("upvotes", { count: garment.upvotes })}
           </span>
         </span>
       </span>
