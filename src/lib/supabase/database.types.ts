@@ -443,6 +443,7 @@ export type Database = {
           created_at: string
           district: string
           id: string
+          invited_by: string | null
           is_sample: boolean
           owner_name: string
           profile_id: string | null
@@ -464,6 +465,7 @@ export type Database = {
           created_at?: string
           district: string
           id?: string
+          invited_by?: string | null
           is_sample?: boolean
           owner_name: string
           profile_id?: string | null
@@ -484,6 +486,7 @@ export type Database = {
           created_at?: string
           district?: string
           id?: string
+          invited_by?: string | null
           is_sample?: boolean
           owner_name?: string
           profile_id?: string | null
@@ -498,6 +501,13 @@ export type Database = {
           verified_at?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "tailors_invited_by_fkey"
+            columns: ["invited_by"]
+            isOneToOne: false
+            referencedRelation: "tailors"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "tailors_profile_id_fkey"
             columns: ["profile_id"]
@@ -596,6 +606,13 @@ export type Database = {
         Returns: {
           garment_id: string
           views: number
+        }[]
+      }
+      my_invites: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          joined: number
+          verified: number
         }[]
       }
       owns_tailor: { Args: { target: string }; Returns: boolean }

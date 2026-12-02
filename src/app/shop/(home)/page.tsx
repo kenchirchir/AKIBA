@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowBigUp, CircleCheck, Eye, Hourglass, Shirt } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { InviteCard } from "@/components/shop/invite-card";
 import { MyGarmentCard } from "@/components/shop/my-garment-card";
 import { buttonClasses } from "@/components/ui/button";
 import { getMyGarments } from "@/lib/shop/garments";
+import { getMyInvites } from "@/lib/shop/invites";
 import { requireTailor } from "@/lib/tailor";
 
 const notices = [
@@ -22,9 +24,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
   const tailor = await requireTailor();
-  const [params, garments, t] = await Promise.all([
+  const [params, garments, invites, t] = await Promise.all([
     searchParams,
     getMyGarments(tailor.id),
+    tailor.status === "verified" ? getMyInvites() : null,
     getTranslations("Shop"),
   ]);
   const firstName = tailor.owner_name.split(/\s+/)[0];
@@ -102,6 +105,13 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
             </dd>
           </div>
         </dl>
+        {invites && (
+          <InviteCard
+            tailorId={tailor.id}
+            joined={invites.joined}
+            verified={invites.verified}
+          />
+        )}
         <h2 className="mt-8 text-[19px] text-ink lg:mt-10">
           {t("myGarments")}
         </h2>

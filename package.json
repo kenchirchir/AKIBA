@@ -16,6 +16,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:live": "E2E_BASE_URL=https://akiba-seven.vercel.app playwright test",
+    "test:load": "node scripts/load-test.mjs",
     "translate": "node --env-file=.env.local scripts/translate-messages.mjs"
   },
   "dependencies": {

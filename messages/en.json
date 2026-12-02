@@ -380,6 +380,7 @@
   },
   "Join": {
     "title": "Sign up",
+    "invitedBy": "{shop} invited you to AKIBA. They will see that you joined through their link.",
     "fullName": "Full name",
     "fullNamePlaceholder": "e.g. Aline Uwase",
     "phone": "Phone number",
@@ -536,7 +537,8 @@
           "You own the photos and stories you publish. By publishing them, you allow AKIBA to show them on the website during the research.",
           "Only publish garments you made yourself, with true descriptions and prices. AKIBA may hide a garment or suspend a shop that breaks these rules.",
           "Your shop address is shown to buyers so they can find you. Never enter your home address.",
-          "You can edit or delete any garment, and delete your whole account, at any time in Profile."
+          "You can edit or delete any garment, and delete your whole account, at any time in Profile.",
+          "If you join through another tailor’s invite link, AKIBA records which shop invited you and shows that tailor only how many people joined, never who."
         ]
       },
       "requests": {
@@ -591,6 +593,14 @@
     "greeting": "Muraho, {name} · {shop}",
     "pendingTitle": "Waiting for verification",
     "pendingBody": "AKIBA is checking your details with your tailor association. Your garments become public once your shop is verified.",
+    "invite": {
+      "title": "Invite another tailor",
+      "body": "Know a skilled tailor? Share your invite link. AKIBA still checks every new shop before it goes public.",
+      "count": "{joined, plural, one {# tailor} other {# tailors}} joined through your link · {verified} verified",
+      "copy": "Copy invite link",
+      "copied": "Link copied",
+      "copyPrompt": "Copy your invite link"
+    },
     "garments": "Garments",
     "storyViews": "Story views",
     "upvotes": "Upvotes",
@@ -873,6 +883,7 @@
       "address": "Shop address",
       "types": "Types of tailoring",
       "experience": "Experience",
+      "invitedBy": "Invited by",
       "joined": "Joined",
       "garments": "{count, plural, one {# garment} other {# garments}}",
       "garmentStatus": {

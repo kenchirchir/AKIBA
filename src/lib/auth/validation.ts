@@ -74,6 +74,9 @@ export const signUpSchema = z
       .min(2, { error: "locationRequired" })
       .max(120, { error: "locationRequired" }),
     terms: z.literal("on", { error: "termsRequired" }),
+    invitedBy: z
+      .union([z.uuid(), z.literal("")], { error: "generic" })
+      .transform((value) => value || null),
   })
   .refine((data) => sectorBelongsToDistrict(data.district, data.sector), {
     error: "sectorRequired",
@@ -88,6 +91,7 @@ export const shopDetailsSchema = z
     shopAddress: z.string().trim().min(2).max(120),
     tailoringTypes: z.array(z.enum(tailoringTypeSlugs)).min(1),
     tailoringSince: z.iso.date(),
+    invitedBy: z.uuid().nullish(),
   })
   .refine((data) => sectorBelongsToDistrict(data.district, data.sector));
 

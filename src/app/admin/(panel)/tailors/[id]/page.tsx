@@ -54,6 +54,7 @@ export default async function AdminTailorPage({
       ? tailor.status
       : "pending";
   const record = tailor.tailor_verifications;
+  const inviter = [tailor.inviter].flat()[0];
   const facts: [string, string][] = [
     [t("owner"), tailor.owner_name],
     [t("area"), `${area.sector}, ${area.district}`],
@@ -76,6 +77,7 @@ export default async function AdminTailorPage({
           }`
         : "—",
     ],
+    [t("invitedBy"), inviter?.shop_name ?? "—"],
     [
       t("joined"),
       format.dateTime(new Date(tailor.created_at), {

@@ -276,3 +276,17 @@ This follows the stack in section 3.9 of the research proposal and fills in the 
 - **Research data.** The research report, its garment table and its participant table (and their CSV downloads) now include upvotes. Upvotes keep the participant code when the visitor came through a participant link.
 - Nine security checks (three for visitors, six for tailors, the database and the admin) and one browser test cover upvotes.
 - **Every visitor gets their random ID on their first page.** Testing upvotes showed a race: on a first visit, the story page's view tracker and the upvote could each create a different visitor ID, and the browser kept only one, so the upvote was filed under an ID the browser no longer had. `src/proxy.ts` now gives every page request a visitor cookie before the page renders (pages that need sign-in still go through the Supabase check). This also removes the same race for requests and usage records.
+
+## 2026-12-02: Tailors invite tailors (supervisor feedback)
+
+- **Why.** The supervisor asked for referrals. Kenneth chose tailor-to-tailor invites, because new tailors are what the platform needs most and an invite from a verified tailor is a small extra vouch.
+- **How it works.** Every verified tailor sees an "Invite another tailor" card on My shop with a **Copy invite link** button (`/join?invite=<their shop ID>`) and how many tailors joined through it and how many were verified. Opening the link shows "{shop} invited you to AKIBA" on the sign-up page, and the new shop is saved with `invited_by`. The admin sees "Invited by" on the tailor's admin page.
+- **Invites do not skip verification.** An invited shop waits for the admin's workshop visit like any other.
+- **Only verified tailors can invite.** A database trigger, `check_tailor_invite`, drops the invite if the inviting shop is not verified, even if someone changes the link or calls the database directly. Tailors see only counts through `my_invites`, never who joined.
+- **No rewards.** The pilot has no money or prizes for invites, to keep the record honest and the platform free.
+- Four unit tests, three security checks and one browser test cover invites.
+
+## 2026-12-02: Photo speed and load test (supervisor feedback)
+
+- **Cloudinary was already optimising photos**: `photoUrl` asks for `f_auto` (lightest format the browser supports), `q_auto` (lowest quality that looks the same) and only the width each screen needs, and Cloudinary caches each version for 30 days. Measured on five live photos, phones receive 320 KB instead of 968 KB (67% less). The only change is a `preconnect` to `res.cloudinary.com` in the root layout, so the browser opens the connection to Cloudinary while the page loads.
+- **Load test.** `npm run test:load -- <site> <visitors> <seconds>` (`scripts/load-test.mjs`, no new packages) has simulated visitors open the Welcome page, the feed, the tailors list and a story page without pausing, and reports pages per second, median, 95th and 99th percentile times and errors. On the live site (2 December 2026): 10, 25 and 50 visitors, 1,657 pages, no errors, median about 1 second. It only reads pages, so no real SMS is sent.

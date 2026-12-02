@@ -898,6 +898,45 @@ function tailorChecks({ admin, a, b, researcher, shopB, garmentB }) {
       },
     ],
     [
+      "A new shop only keeps an invite from a verified tailor",
+      async () => {
+        const invited = (inviter, name) => ({
+          owner_name: fixtureName,
+          shop_name: name,
+          district: "gasabo",
+          sector: "remera",
+          tailoring_types: ["dressmaking"],
+          invited_by: inviter,
+        });
+        const { data, error } = await admin
+          .from("tailors")
+          .insert([
+            invited(sampleGarment.tailor_id, "Invited by a verified shop"),
+            invited(unverifiedTailorId, "Invited by a pending shop"),
+          ])
+          .select("shop_name, invited_by");
+        if (error) return false;
+        const byName = Object.fromEntries(
+          data.map((row) => [row.shop_name, row.invited_by]),
+        );
+        return (
+          byName["Invited by a verified shop"] === sampleGarment.tailor_id &&
+          byName["Invited by a pending shop"] === null
+        );
+      },
+    ],
+    [
+      "Tailors only count invites to their own shop",
+      async () => {
+        const { data, error } = await a.client.rpc("my_invites").single();
+        return !error && data.joined === 0 && data.verified === 0;
+      },
+    ],
+    [
+      "Visitors cannot count invites",
+      async () => denied(await visitor.rpc("my_invites")),
+    ],
+    [
       "Tailors cannot see who upvoted their garments",
       async () => blocked(await b.client.from("garment_upvotes").select("*")),
     ],

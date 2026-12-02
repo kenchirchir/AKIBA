@@ -380,6 +380,7 @@
   },
   "Join": {
     "title": "Iyandikishe",
+    "invitedBy": "{shop} yagutumiye kuri AKIBA. Bazabona ko winjiyemo binyuze kuri link yabo.",
     "fullName": "Izina ryuzuye",
     "fullNamePlaceholder": "urugero: Aline Uwase",
     "phone": "Nimero ya terefone",
@@ -536,7 +537,8 @@
           "Amafoto n’inkuru usohora ni ibyawe bwite. Iyo ubishyize ahagaragara, uba wemereye AKIBA kubyerekana ku rubuga mu gihe cy’ubushakashatsi.",
           "Shyira gusa imyenda wikoreye ubwawe, ifite ibisobanuro nyabyo n’ibiciro. AKIBA ishobora guhisha imyenda cyangwa guhagarika iduka rirenze kuri aya mategeko.",
           "Aderesi y’iduka ryawe yerekwa abaguzi kugira ngo bashobore kukubona. Ntukigere winjiza aderesi yawe yo mu rugo.",
-          "Ushobora guhindura cyangwa gusiba umwenda uwo ari wo wose, no gusiba konti yawe yose, igihe icyo ari cyo cyose muri Profile."
+          "Ushobora guhindura cyangwa gusiba umwenda uwo ari wo wose, no gusiba konti yawe yose, igihe icyo ari cyo cyose muri Profile.",
+          "Iyo wiyandikishije ukoresheje link y’ubutumire bw’undi mudozi, AKIBA igaragaza iduka ryagutumiye kandi rikerekana uwo mudozi gusa umubare w’abantu biyandikishije, ntabwo ari bande."
         ]
       },
       "requests": {
@@ -591,6 +593,14 @@
     "greeting": "Muraho, {name} · {shop}",
     "pendingTitle": "Gutegereza kwemeza",
     "pendingBody": "AKIBA ni ukureba amakuru yawe n’ishyirahamwe ry’abadozi. Imyenda yawe iba rusange iyo iduka ryawe rimaze kwemezwa.",
+    "invite": {
+      "title": "Tumira undi mudozi",
+      "body": "Uzi umudozi w’umuhanga? Musangize link yawe y’ubutumire. AKIBA iracyareba buri duka rishya mbere yuko rishyirwa ku mugaragaro.",
+      "count": "{joined,plural,one{# umudozi} other{# abadozi}} yinjiye binyuze kuri link yawe · {verified} yemejwe",
+      "copy": "Kopisha link y’ubutumire",
+      "copied": "Link yakoporowe",
+      "copyPrompt": "Kopisha link yawe y’ubutumire"
+    },
     "garments": "Imyenda",
     "storyViews": "Ibitekerezo by’inkuru",
     "upvotes": "Amajwi",
@@ -873,6 +883,7 @@
       "address": "Aderesi y’iduka",
       "types": "Ubwoko bw’ubudozi",
       "experience": "Ubunararibonye",
+      "invitedBy": "Yatumiwe na",
       "joined": "Yinjiye",
       "garments": "{count,plural,one{Umwambaro #} other{Imyenda #}}",
       "garmentStatus": {

@@ -77,6 +77,7 @@ async function ensureTailor(supabase: Supabase, user: User) {
     shop_address: details.data.shopAddress,
     tailoring_types: details.data.tailoringTypes,
     tailoring_since: details.data.tailoringSince,
+    invited_by: details.data.invitedBy ?? null,
   });
 
   return !error;
@@ -133,6 +134,7 @@ export async function signUp(
     months: text(formData, "months"),
     shopAddress: text(formData, "shopAddress"),
     terms: text(formData, "terms"),
+    invitedBy: text(formData, "invitedBy"),
   });
 
   if (!parsed.success) return { errors: authFieldErrors(parsed.error) };
@@ -146,6 +148,7 @@ export async function signUp(
     shopAddress: parsed.data.shopAddress,
     tailoringTypes: parsed.data.tailoringTypes,
     tailoringSince: tailoringSince(years, months),
+    invitedBy: parsed.data.invitedBy,
   };
 
   const supabase = await createServerSupabase();

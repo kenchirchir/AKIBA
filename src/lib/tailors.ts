@@ -159,3 +159,16 @@ export async function getProfilePreview(tailorId: string) {
 export type TailorDetails = NonNullable<
   Awaited<ReturnType<typeof getTailorProfile>>
 >;
+
+export async function getInviter(id: string | undefined) {
+  if (!z.uuid().safeParse(id).success) return null;
+
+  const { data } = await createPublicClient()
+    .from("tailors")
+    .select("id, shop_name")
+    .eq("id", id!)
+    .eq("status", "verified")
+    .maybeSingle();
+
+  return data;
+}

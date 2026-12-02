@@ -118,7 +118,7 @@ export async function getAdminTailor(id: string) {
   const { data, error } = await supabase
     .from("tailors")
     .select(
-      "id, shop_name, owner_name, district, sector, shop_address, tailoring_types, tailoring_since, about, avatar_public_id, status, verified_at, is_sample, created_at, profiles(phone), tailor_verifications(association, official_name, visit_date, consent_given, notes), garments(id, name, status), tailor_reports(id, reason, status, created_at)",
+      "id, shop_name, owner_name, district, sector, shop_address, tailoring_types, tailoring_since, about, avatar_public_id, status, verified_at, is_sample, created_at, profiles(phone), tailor_verifications(association, official_name, visit_date, consent_given, notes), garments(id, name, status), tailor_reports(id, reason, status, created_at), inviter:tailors!invited_by(shop_name)",
     )
     .eq("id", id)
     .order("created_at", {

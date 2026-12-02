@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { MapPin, UserCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -23,7 +23,9 @@ import { useAuthForm } from "./use-auth-form";
 const yearOptions = Array.from({ length: 41 }, (_, index) => index);
 const monthOptions = Array.from({ length: 12 }, (_, index) => index);
 
-export function JoinForm() {
+type Inviter = { id: string; shop_name: string } | null;
+
+export function JoinForm({ inviter }: { inviter: Inviter }) {
   const t = useTranslations("Join");
   const catalogue = useTranslations("Catalogue");
   const experience = useTranslations("Experience");
@@ -59,6 +61,13 @@ export function JoinForm() {
       className="mt-8 flex flex-col gap-4"
     >
       <FormMessage message={error("form")} />
+      {inviter && (
+        <p className="flex gap-3 rounded-card bg-brand-50 p-3 text-caption text-ink">
+          <UserCheck className="mt-0.5 size-4 shrink-0 text-teal" />
+          {t("invitedBy", { shop: inviter.shop_name })}
+          <input type="hidden" name="invitedBy" value={inviter.id} />
+        </p>
+      )}
 
       <Field
         id="fullName"
